@@ -1,24 +1,9 @@
-const heroVideo = document.querySelector("#claude");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const saveData = navigator.connection?.saveData;
-
-if ("IntersectionObserver" in window) {
-  let autoplayAttempted = false;
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) {
-      heroVideo.pause();
-    } else if (!autoplayAttempted && !reduceMotion.matches && !saveData) {
-      autoplayAttempted = true;
-      heroVideo.play().catch(() => {});
-    }
-  }, { threshold: 0.2 }).observe(heroVideo);
-}
-
 const links = Array.from(document.querySelectorAll(".navlinks a"));
 const sections = links.map(link => document.querySelector(link.hash));
+const sectionsFromBottom = sections.slice().reverse();
 function updateNavigation() {
   const fromTop = document.querySelector(".top").offsetHeight + 28;
-  const activeSection = sections.findLast(section => section.getBoundingClientRect().top <= fromTop) ?? sections[0];
+  const activeSection = sectionsFromBottom.find(section => section.getBoundingClientRect().top <= fromTop) ?? sections[0];
   for (const link of links) {
     if (link.hash === "#" + activeSection.id) {
       link.setAttribute("aria-current", "location");
