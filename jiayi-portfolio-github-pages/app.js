@@ -15,16 +15,3 @@ function updateNavigation() {
 window.addEventListener("scroll", updateNavigation, { passive: true });
 window.addEventListener("resize", updateNavigation);
 updateNavigation();
-
-const demo = document.querySelector("#rise-demo");
-const riseVideo = document.querySelector("#rise-video");
-function openLinkedDemo() {
-  if (location.hash === "#rise-demo") {
-    demo.open = true;
-  }
-}
-window.addEventListener("hashchange", openLinkedDemo);
-openLinkedDemo();
-demo.addEventListener("toggle", () => {
-  if (!demo.open) riseVideo.pause();
-});
